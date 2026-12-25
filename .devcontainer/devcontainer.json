@@ -1,0 +1,24 @@
+{
+  "name": "Generative content and assistants",
+  // Node.js 22 (the Icode Workshop engine needs 22.13 or later) with git, plus Python 3.12 (the course needs 3.12 or later).
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12" }
+  },
+  // Once, when the codespace is created: the pinned engine, the course dependencies and the Python environment.
+  "postCreateCommand": "cd course && npm run setup",
+  // Each time a client attaches, after setup: `npm start` in a terminal of its own, unless the workshop is already
+  // running (start-workshop.sh checks port 5173 first).
+  "postAttachCommand": "bash .devcontainer/start-workshop.sh",
+  // The workshop UI opens in the browser. The sandbox (4318) is loaded by the UI in frames, so it must be forwarded;
+  // keep it private, the default: the engine accepts only these exact forwarded origins.
+  // The API (4317) stays behind the UI's proxy and accepts only loopback Host headers, so it is never forwarded.
+  // The lessons' tests need no model download and no network after setup: they use hand-written stand-in replies.
+  // Ollama is not in the container: each lesson's `--live` run is optional and meant for your own computer.
+  "forwardPorts": [5173, 4318],
+  "portsAttributes": {
+    "5173": { "label": "Workshop", "onAutoForward": "openBrowser" },
+    "4317": { "label": "Workshop API (internal)", "onAutoForward": "ignore" },
+    "4318": { "label": "Workshop sandbox", "onAutoForward": "silent" }
+  }
+}
