@@ -20,7 +20,7 @@ Fine-tuning has its own costs: examples that a person has written or checked, tr
 break-even requests = examples × words per example × EPOCHS × TRAINING_COST_FACTOR ÷ extra prompt words saved per request
 ```
 
-Below that many requests, the prompt is cheaper. This counts compute only. It leaves out the people's time to write and check the examples, keeping a second model, and training again when the task changes; all of those make fine-tuning dearer, so treat the break-even as the earliest it could pay, not a promise.
+Below that many requests, the prompt is cheaper. This counts compute only. It leaves out the people's time to write and check the examples, keeping a second model, and training again when the task changes; all of those make fine-tuning dearer, so treat the break-even as the earliest it could pay, not a promise. It also counts each training example as the message and its answer only, without the instruction that the fine-tuned model still gets at request time; a real training example usually carries that instruction too, which makes training dearer again. For lesson 1, counting each example as the whole zero-shot prompt (about 35 words, the message included) plus its label moves the break-even from 529 requests to 1,470.
 
 **The decision.** `choose_approach` applies five rules, in order, and gives its reason:
 

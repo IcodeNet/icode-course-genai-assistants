@@ -103,7 +103,7 @@ def pre_send_checks(text: str, guest_id: str, guests: dict) -> list[str]:
     """Return every check that `text` fails as a reply to guest `guest_id`, in this order (empty when it passes):
 
     - "too short" with fewer than MIN_WORDS words, or "too long" with more than MAX_WORDS (words split on spaces);
-    - "does not use the guest's first name" when the guest's "first" is not in the text;
+    - "does not use the guest's first name" when the guest's "first" is not in the text as a whole word, ignoring case;
     - "names another guest (<id>)" for each other guest, in the order of `guests`, whose first name or surname (the
       last word of "name") is in the text as a whole word, ignoring case. The id, not the name, goes in the message,
       so that the check's own result carries no one's name;

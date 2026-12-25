@@ -27,7 +27,7 @@ These checks catch patterns. They cannot catch meaning: a polite, well-formed dr
 - **reject** sends nothing, and needs a reason, so that the next person knows what to do.
 - Every decision needs the name or role of the person who made it, `by`. A decision that nobody owns cannot be checked later.
 
-**An audit log that shows changes.** `add_entry` appends an entry to the log with three more fields: `seq`, its number in the log; `prev`, the fingerprint of the entry before it; and `hash`, its own fingerprint. A **fingerprint**, or **hash**, here SHA-256 from Python's [hashlib](https://docs.python.org/3/library/hashlib.html), is a short code worked out from the whole entry: change one letter of the entry and the fingerprint is completely different, and there is no practical way to make a different entry with the same fingerprint. Because each entry carries the fingerprint of the one before, the entries form a **hash chain**. `verify_log` walks the chain and returns the number of the first entry that does not check out: one that was changed, removed or moved. A chain shows a change; it does not stop one. In production the log is also kept where the people it records cannot edit it.
+**An audit log that shows changes.** `add_entry` appends an entry to the log with three more fields: `seq`, its number in the log; `prev`, the fingerprint of the entry before it; and `hash`, its own fingerprint. A **fingerprint**, or **hash**, here SHA-256 from Python's [hashlib](https://docs.python.org/3/library/hashlib.html), is a short code worked out from the whole entry: change one letter of the entry and the fingerprint is completely different, and there is no practical way to make a different entry with the same fingerprint. Because each entry carries the fingerprint of the one before, the entries form a **hash chain**. `verify_log` walks the chain and returns the number of the first entry that does not check out: one that was changed or moved, or the one after an entry removed from the middle. It cannot see entries cut off the end, because what is left is still a valid chain; to catch that, keep the latest fingerprint, or the number of entries, somewhere else as well. A chain shows a change; it does not stop one. In production the log is also kept where the people it records cannot edit it.
 
 **What the log keeps.** Each decision's entry keeps the fingerprint of the reply that was sent, `sent_sha256`, not the reply itself. The outbox holds the reply; the log proves which reply it was, without a second copy of a guest's personal message.
 
@@ -75,13 +75,13 @@ options:
 answer: Because the check's result goes into the audit log, and a log that copied the name would spread the very personal data that the check exists to stop
 explanation: >-
   A log is kept for a long time and read by more people than the guest's message. The id is enough for someone
-  authorised to look the guest up. A test checks that no guest's surname appears anywhere in the log.
+  authorised to look the guest up. A test checks that no guest's first name or surname appears anywhere in the log.
 ```
 
 ```question
 id: hash-chain
 prompt: In your own words, what does the hash chain of the audit log prove, and what does it not?
-answer: It proves that the log is as it was written. If any entry is changed, removed or moved, its fingerprint or the next entry's link no longer matches, and verify_log names the first entry that fails. It does not stop someone changing the log, or rewriting every fingerprint after a change; that needs the log kept where the people it records cannot edit it.
+answer: It proves that the log is as it was written. If an entry is changed or moved, or one is removed from the middle, its fingerprint or the next entry's link no longer matches, and verify_log names the first entry that fails. Entries cut off the end are not seen; catching that needs the latest fingerprint or the entry count kept elsewhere. It does not stop someone changing the log, or rewriting every fingerprint after a change; that needs the log kept where the people it records cannot edit it.
 explanation: >-
   In the run, changing the name on entry 4 makes verify_log return 4. Detection and protection are different jobs,
   and an audit needs both.

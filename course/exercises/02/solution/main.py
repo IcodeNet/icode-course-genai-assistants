@@ -155,9 +155,12 @@ def hotel_needs() -> list[dict]:
     sorting_extra = average_words([few_shot_prompt(m) for m in messages]) - average_words(
         [zero_shot_prompt(m) for m in messages]
     )
+    # An example is counted as message + label only, without the instruction the fine-tuned model still gets at
+    # request time. Real training examples usually carry it too, so this makes the break-even earlier still.
     sorting_example = average_words([f"{message} {label}" for message, label in GOLDEN_SET])
     # The house-style needs assume a style guide with example replies of about 400 words in every prompt, and
-    # example replies of about 80 words. Assumptions of this example, not measurements.
+    # example replies of about 80 words, counted without the guest message each one answers.
+    # Assumptions of this example, not measurements.
     style_guide_words, reply_words = 400, 80
     return [
         {

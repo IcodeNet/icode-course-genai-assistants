@@ -136,4 +136,18 @@ def test_the_scripted_queue():
     assert [message["id"] for message in waiting] == ["M3"]
     assert len(log) == 2 * len(MESSAGES)
     assert verify_log(log) is None
-    assert all("Pembrook" not in str(entry) for entry in log)
+    names = {part for guest in GUESTS.values() for part in guest["name"].split()}
+    assert all(name not in str(entry) for entry in log for name in names)
+
+
+def test_the_first_name_must_be_a_whole_word():
+    draft = "Dear guest, thanks for your note about the business lounge; we have shared our guidelines with the team."
+    assert "does not use the guest's first name" in pre_send_checks(draft, "G5", GUESTS)
+
+
+def test_entries_cut_off_the_end_are_not_seen():
+    # A known limit: a log with its last entry removed is still a valid chain, so it must be checked elsewhere.
+    outbox, waiting, log = run_queue(
+        MESSAGES, StandInModel(GUEST_REPLY_DRAFTS), lambda m, t, p: SCRIPTED_DECISIONS[m["id"]], scripted_clock()
+    )
+    assert verify_log(log[:-1]) is None
