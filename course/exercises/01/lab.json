@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Prompting, in short: measure two prompts",
+  "description": "A short recap of zero-shot and few-shot prompts, then a measured comparison of the two on a golden set of invented guest messages: right, wrong and unreadable replies, accuracy, and the words each prompt adds to every request.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement parse_label, score, average_words and choose_prompt in main.py, then run the tests."
+}

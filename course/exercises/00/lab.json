@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Start here: the goal, the ideas and the path",
+  "description": "What generative models and assistants are for, what prompts, fine-tuning, LoRA, a person in the loop and hand-over mean, and which part of the course answers each of an invented hotel's needs.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement kind_for and plan in main.py, then run the tests."
+}

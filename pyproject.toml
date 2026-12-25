@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "icode-course-genai-assistants"
+version = "0.1.0"
+description = "Course: generative content and assistants that a person can trust, in Python, with invented data."
+readme = "README.md"
+requires-python = ">=3.12"
+# Exact versions: every learner and CI run the same releases. requirements.lock pins the transitive packages too.
+dependencies = [
+  "pytest==9.2.0",
+  "ruff==0.17.8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# The repository's own tests (the stand-in model and the shared invented data). Each lesson's tests run from its own folder, through Icode Workshop.
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["course/.icode", "course/.workshop", "course/.venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+# Each lesson's tests import the lesson's own main.py.
+known-first-party = ["course_support", "main"]
+
+[tool.ruff.lint.per-file-ignores]
+# A starter imports what its solution needs, before the learner writes the code that uses it.
+"course/exercises/*/problem/*.py" = ["F401"]

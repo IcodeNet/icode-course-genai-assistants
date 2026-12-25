@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "title": "Generative content and assistants",
+  "subtitle": "Make text, pictures, video and conversations with generative models, and keep a person in charge of what goes out.",
+  "repository": "https://github.com/IcodeNet/icode-course-genai-assistants",
+  "tracks": [
+    {
+      "id": "python",
+      "title": "Python",
+      "language": "Python",
+      "runtime": "python",
+      "description": "Python 3.12 or later with pytest. Lessons run on invented data with hand-written stand-in replies, and an optional free local model, offline, at no cost.",
+      "setup": "setup:python",
+      "doctor": "doctor:python",
+      "requires": {
+        "tool": "Python",
+        "minVersion": "3.12",
+        "installUrl": "https://www.python.org/downloads/"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "id": "module-00-start-here",
+      "title": "Module 0 \u00b7 Start here",
+      "exercises": [
+        {
+          "id": "start-here",
+          "title": "Start here: the goal, the ideas and the path",
+          "steps": [
+            "00"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "module-01-writing-and-tuning",
+      "title": "Module 1 \u00b7 Writing and tuning",
+      "exercises": [
+        {
+          "id": "prompting-in-short",
+          "title": "Prompting, in short: measure two prompts",
+          "steps": [
+            "01"
+          ]
+        }
+      ]
+    }
+  ]
+}
