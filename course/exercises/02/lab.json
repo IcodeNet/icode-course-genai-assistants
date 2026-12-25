@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Prompt or fine-tune?",
+  "description": "When a prompt is enough and when fine-tuning pays: count what a LoRA add-on trains, watch one learn an invented task on the CPU, work out the break-even in requests, and decide for five invented needs of a hotel.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement lora_parameters, adapter_output, break_even_requests and choose_approach in main.py, then run the tests."
+}

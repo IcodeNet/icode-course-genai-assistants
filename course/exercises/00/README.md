@@ -17,7 +17,7 @@ Lessons 4-5   pictures and video, labelled as made by AI
 Lessons 6-8   assistants: a chatbot with memory and hand-over, a voice assistant, and how to evaluate one
 ```
 
-Lesson 1 is written. Lessons 2 to 8 are planned.
+Lessons 1 to 3 are written. Lessons 4 to 8 are planned.
 
 **What you need to know first:** simple Python (functions, lists, dictionaries and loops). The course [Prompt engineering with local models](https://github.com/IcodeNet/icode-course-prompt-engineering) helps and is not required: lesson 1 recaps what this course needs from it.
 

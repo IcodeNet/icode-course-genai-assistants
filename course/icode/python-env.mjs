@@ -91,8 +91,8 @@ function setup() {
 }
 
 const IMPORT_CHECK = [
-  "import importlib.metadata as m, course_support, pytest",
-  "print(' '.join(f'{n}={m.version(n)}' for n in ('pytest', 'ruff')))",
+  "import importlib.metadata as m, course_support, numpy, pytest",
+  "print(' '.join(f'{n}={m.version(n)}' for n in ('numpy', 'pytest', 'ruff')))",
 ].join("; ");
 
 async function doctor() {
