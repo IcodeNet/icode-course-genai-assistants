@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Business drafts with a person approving",
+  "description": "A model drafts replies to an invented hotel's guests; checks for other guests' details, contact details, tone and length run on every draft; a person approves, edits or rejects; and a hash-chained audit log records every step.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement pre_send_checks, apply_decision, add_entry and verify_log in main.py, then run the tests."
+}

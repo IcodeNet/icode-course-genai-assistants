@@ -10,6 +10,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 # Exact versions: every learner and CI run the same releases. requirements.lock pins the transitive packages too.
 dependencies = [
+  "numpy==2.5.5",
   "pytest==9.2.0",
   "ruff==0.17.8",
 ]

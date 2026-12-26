@@ -43,6 +43,27 @@
           "steps": [
             "01"
           ]
+        },
+        {
+          "id": "prompt-or-fine-tune",
+          "title": "Prompt or fine-tune?",
+          "steps": [
+            "02"
+          ]
+        },
+        {
+          "id": "drafts-with-approval",
+          "title": "Business drafts with a person approving",
+          "steps": [
+            "03"
+          ]
+        },
+        {
+          "id": "module-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "09"
+          ]
         }
       ]
     }
