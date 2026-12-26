@@ -6,7 +6,7 @@ Generative models write replies, draw pictures, make video and hold conversation
 
 **Who it is for:** developers who can read simple Python and want to build with generative models in a way that a business can trust. It builds on [Prompt engineering with local models](https://github.com/IcodeNet/icode-course-prompt-engineering), which helps and is not required.
 
-**Free and offline.** There is no account, no API key and no charge. Every guest, message and reply is invented, so nothing describes a real hotel or person. Lesson 2 also uses [numpy](https://numpy.org/doc/stable/), a free Python library for arrays of numbers, on the CPU. Where a lesson uses a model, its tests and its plain run use hand-written stand-in replies, named as such, and need no model. `python main.py --live` asks a small free model, `qwen2.5:0.5b` (398 MB), on your own computer through [Ollama](https://ollama.com/), if you have set it up; it is optional.
+**Free and offline.** There is no account, no API key and no charge. Every guest, message and reply is invented, so nothing describes a real hotel or person. Step 1.2 also uses [numpy](https://numpy.org/doc/stable/), a free Python library for arrays of numbers, on the CPU. Where a lesson uses a model, its tests and its plain run use hand-written stand-in replies, named as such, and need no model. `python main.py --live` asks a small free model, `qwen2.5:0.5b` (398 MB), on your own computer through [Ollama](https://ollama.com/), if you have set it up; it is optional.
 
 Every lesson connects a concept, the theory with links to official sources, check questions with explained answers, and a coding task with tests, in [Icode Workshop](https://github.com/IcodeNet/Icode-workshop), the course engine.
 
@@ -16,17 +16,17 @@ The examples follow an invented hotel, called Harbour View Hotel, its guests and
 
 | # | Lesson | The idea | You build | Status |
 |---|---|---|---|---|
-| – | Start here | The goal, the main terms and the path | A check of which part of the course answers each need | Written |
-| 1 | Prompting, in short | A recap of zero-shot and few-shot prompts, and a measured comparison | Two prompts scored on a golden set of guest messages, and a rule that picks one | Written |
-| 2 | Prompt or fine-tune? | When a prompt is enough, when fine-tuning pays, and LoRA on a small open model | A cost comparison and a decision rule, with a small LoRA demonstration on the CPU | Written |
-| 3 | Business drafts with a person approving | Draft, check, then a person approves, edits or rejects | Guest replies that pass checks and a person's decision, with an audit log | Written |
-| 4 | Pictures from a small open model | Generating pictures, and labelling them as made by AI | Pictures for an offer, each carrying its label | Coming next |
-| 5 | Video: a slideshow with narration | Pictures and a spoken commentary, put together | A short video, labelled as made by AI | Coming next |
-| 6 | A chatbot with memory and hand-over | Remembering the conversation, and passing it to a person | A chatbot that hands over with a summary | Coming next |
-| 7 | A voice assistant on a laptop | Speech to text with faster-whisper, text to speech with Piper | A spoken question and answer, offline | Coming next |
-| 8 | Evaluating an assistant | Golden sets, checks and measured numbers for a whole assistant | A report on an assistant, with numbers | Coming next |
+| 0.1 | Start here | The goal, the main terms and the path | A check of which part of the course answers each need | Written |
+| 1.1 | Prompting, in short | A recap of zero-shot and few-shot prompts, and a measured comparison | Two prompts scored on a golden set of guest messages, and a rule that picks one | Written |
+| 1.2 | Prompt or fine-tune? | When a prompt is enough, when fine-tuning pays, and LoRA on a small open model | A cost comparison and a decision rule, with a small LoRA demonstration on the CPU | Written |
+| 1.3 | Business drafts with a person approving | Draft, check, then a person approves, edits or rejects | Guest replies that pass checks and a person's decision, with an audit log | Written |
+| – | Pictures from a small open model | Generating pictures, and labelling them as made by AI | Pictures for an offer, each carrying its label | Coming next |
+| – | Video: a slideshow with narration | Pictures and a spoken commentary, put together | A short video, labelled as made by AI | Coming next |
+| – | A chatbot with memory and hand-over | Remembering the conversation, and passing it to a person | A chatbot that hands over with a summary | Coming next |
+| – | A voice assistant on a laptop | Speech to text with faster-whisper, text to speech with Piper | A spoken question and answer, offline | Coming next |
+| – | Evaluating an assistant | Golden sets, checks and measured numbers for a whole assistant | A report on an assistant, with numbers | Coming next |
 
-Module 1 (lessons 1 to 3) ends with a recap step, [Recap: what we learned](course/exercises/09/README.md), which goes back over what each lesson solved and what changes in production. It has no hands-on.
+The # column is the step number that the workshop shows: the module, a dot, and the step's place in the module. Planned lessons get theirs when they are written. Each module ends with a recap step: [Module 0's](course/exercises/04/README.md) is step 0.2 and [Module 1's](course/exercises/13/README.md) is step 1.4. Each goes back over what each step solved and what changes in production, and has no hands-on.
 
 ## Where this course fits
 
@@ -69,7 +69,7 @@ Each lesson ends with a program to run yourself:
 ```sh
 cd course
 source .venv/bin/activate                          # Windows: .venv\Scripts\activate
-cd .workshop/tracks/python/playgrounds/01          # the number of the lesson
+cd .workshop/tracks/python/playgrounds/10          # the step's folder: 10 for step 1.1
 python main.py                                     # add --live to ask the real model, if you have set it up
 ```
 

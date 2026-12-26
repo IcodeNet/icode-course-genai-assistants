@@ -1,4 +1,4 @@
-"""Harbour View Hotel's front desk: invented guests and the messages they send, for lesson 3's draft replies.
+"""Harbour View Hotel's front desk: invented guests and the messages they send, for step 1.3's draft replies.
 
 Every guest, room and message is invented, and every email address is at example.com, a domain kept for examples
 that never belongs to anyone (RFC 2606). Each guest has an id, such as "G1", so that a log can say which guest a
