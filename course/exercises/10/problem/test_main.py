@@ -1,4 +1,4 @@
-"""Tests for lesson 1. They use the invented guest messages and hand-written replies only, and need no model."""
+"""Tests for step 1.1. They use the invented guest messages and hand-written replies only, and need no model."""
 
 import pytest
 

@@ -1,4 +1,4 @@
-"""Tests for lesson 3. They use invented guests, hand-written drafts and scripted decisions only, and need no model."""
+"""Tests for step 1.3. They use invented guests, hand-written drafts and scripted decisions only, and need no model."""
 
 import copy
 

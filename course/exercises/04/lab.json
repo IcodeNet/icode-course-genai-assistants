@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "title": "Recap: what we learned",
+  "description": "What the Module 0 step solved and what changes in production, with check questions and further reading. No hands-on.",
+  "runtime": "python",
+  "entry": "notes.md",
+  "isRecap": true,
+  "task": "Read the recap and write your takeaways in notes.md. This step has no tests to run."
+}

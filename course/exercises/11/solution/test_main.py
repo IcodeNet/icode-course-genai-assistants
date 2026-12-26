@@ -1,4 +1,4 @@
-"""Tests for lesson 2. They use invented numbers and a small invented layer, and need no model and no download."""
+"""Tests for step 1.2. They use invented numbers and a small invented layer, and need no model and no download."""
 
 import numpy as np
 import pytest

@@ -102,7 +102,7 @@ Press **Run tests**, and use **Compare** when you are stuck.
 
 ```sh
 source .venv/bin/activate
-cd .workshop/tracks/python/playgrounds/03
+cd .workshop/tracks/python/playgrounds/12
 python main.py
 ```
 
@@ -114,4 +114,4 @@ The first two lines say that the drafts are hand-written and the decisions scrip
 
 ## Recap and next
 
-You built a draft-then-approve workflow: a prompt with only the data it needs, checks on every draft, a person who approves, edits or rejects, a gate that holds for people too, and an audit log whose hash chain shows any change. **Next:** the Module 1 recap goes back over what lessons 1 to 3 solved, and what changes in production.
+You built a draft-then-approve workflow: a prompt with only the data it needs, checks on every draft, a person who approves, edits or rejects, a gate that holds for people too, and an audit log whose hash chain shows any change. **Next:** the Module 1 recap goes back over what steps 1.1 to 1.3 solved, and what changes in production.

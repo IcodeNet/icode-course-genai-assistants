@@ -2,7 +2,7 @@
 
 ## Concept
 
-In lesson 1 the few-shot prompt sorted the hand-written replies better than the zero-shot one, and cost 44 more words on every request. Harbour View Hotel's team now asks a bigger question: instead of sending worked examples, or a long style guide, with every request, why not teach the model once? That is **fine-tuning**: training a model further on your own examples, so that the model itself changes. A fine-tuned model can do the task with a short prompt, because the examples are now inside it.
+In step 1.1 the few-shot prompt sorted the hand-written replies better than the zero-shot one, and cost 44 more words on every request. Harbour View Hotel's team now asks a bigger question: instead of sending worked examples, or a long style guide, with every request, why not teach the model once? That is **fine-tuning**: training a model further on your own examples, so that the model itself changes. A fine-tuned model can do the task with a short prompt, because the examples are now inside it.
 
 Fine-tuning has its own costs: examples that a person has written or checked, training time, a new model to keep and test, and training again when the task changes. So the real question is a decision with numbers: when is a prompt enough, and when does fine-tuning pay? This lesson answers it in three parts. It counts what **LoRA**, the cheapest common way to fine-tune, actually trains; it watches LoRA learn, on a small invented layer, on your computer's main processor in under a second; and it works out when fine-tuning pays back, for five invented needs of the hotel.
 
@@ -20,12 +20,12 @@ Fine-tuning has its own costs: examples that a person has written or checked, tr
 break-even requests = examples × words per example × EPOCHS × TRAINING_COST_FACTOR ÷ extra prompt words saved per request
 ```
 
-Below that many requests, the prompt is cheaper. This counts compute only. It leaves out the people's time to write and check the examples, keeping a second model, and training again when the task changes; all of those make fine-tuning dearer, so treat the break-even as the earliest it could pay, not a promise. It also counts each training example as the message and its answer only, without the instruction that the fine-tuned model still gets at request time; a real training example usually carries that instruction too, which makes training dearer again. For lesson 1, counting each example as the whole zero-shot prompt (about 35 words, the message included) plus its label moves the break-even from 529 requests to 1,470.
+Below that many requests, the prompt is cheaper. This counts compute only. It leaves out the people's time to write and check the examples, keeping a second model, and training again when the task changes; all of those make fine-tuning dearer, so treat the break-even as the earliest it could pay, not a promise. It also counts each training example as the message and its answer only, without the instruction that the fine-tuned model still gets at request time; a real training example usually carries that instruction too, which makes training dearer again. For step 1.1, counting each example as the whole zero-shot prompt (about 35 words, the message included) plus its label moves the break-even from 529 requests to 1,470.
 
 **The decision.** `choose_approach` applies five rules, in order, and gives its reason:
 
 1. **The facts change** (this week's prices, today's menu): put the facts in the prompt at request time. A fine-tuned model learns facts as they were on the day of training, and keeps giving the old ones.
-2. **A prompt already meets the target**, measured on a golden set as in lesson 1: keep it. Fine-tuning would add cost for nothing.
+2. **A prompt already meets the target**, measured on a golden set as in step 1.1: keep it. Fine-tuning would add cost for nothing.
 3. **Too few labelled examples**: fewer than `MIN_EXAMPLES` (200, a choice of this course, not a provider's rule) rarely teach a model more than a good prompt does. Keep the prompt and collect examples.
 4. **It would not pay back** within the requests expected: keep the prompt.
 5. **Otherwise, fine-tune.**
@@ -97,14 +97,14 @@ explanation: >-
 
 ```sh
 source .venv/bin/activate
-cd .workshop/tracks/python/playgrounds/02
+cd .workshop/tracks/python/playgrounds/11
 python main.py
 ```
 
-It needs no model. First the counts: for the 1,024 × 1,024 layer, rank 4 trains 8,192 numbers (0.78% of the layer), rank 8 trains 16,384 (1.56%) and rank 16 trains 32,768 (3.12%). Then the demonstration: rank 1 trains 64 of the invented layer's 1,024 numbers and leaves 36.9% of the starting error; rank 2 trains 128 and leaves 0.0%; rank 4 trains 256 and leaves 0.0%. Then lesson 1's numbers: its few-shot prompt adds 44 words to every request, and fine-tuning on 200 examples of 13 words would pay that back after 529 requests. Last, the five needs: sorting messages keeps the prompt, because it meets its target; the spa's prices go in the prompt; the house style starting now keeps the prompt and collects examples; describing 40 rooms once would not pay back; and the house style with 500 approved replies is fine-tuned, paying back after 900 of 10,950 requests. Every need and its numbers are invented, and the house-style needs assume a 400-word style guide, as `hotel_needs` says.
+It needs no model. First the counts: for the 1,024 × 1,024 layer, rank 4 trains 8,192 numbers (0.78% of the layer), rank 8 trains 16,384 (1.56%) and rank 16 trains 32,768 (3.12%). Then the demonstration: rank 1 trains 64 of the invented layer's 1,024 numbers and leaves 36.9% of the starting error; rank 2 trains 128 and leaves 0.0%; rank 4 trains 256 and leaves 0.0%. Then step 1.1's numbers: its few-shot prompt adds 44 words to every request, and fine-tuning on 200 examples of 13 words would pay that back after 529 requests. Last, the five needs: sorting messages keeps the prompt, because it meets its target; the spa's prices go in the prompt; the house style starting now keeps the prompt and collects examples; describing 40 rooms once would not pay back; and the house style with 500 approved replies is fine-tuned, paying back after 900 of 10,950 requests. Every need and its numbers are invented, and the house-style needs assume a 400-word style guide, as `hotel_needs` says.
 
 **Experiment:** set `TASK_RANK` to 4 and run it again. Which add-ons can now learn the task? Then set it back, and in `hotel_needs` change the last need's `"requests"` to 500: the rule now keeps the prompt.
 
 ## Recap and next
 
-You counted what LoRA trains, watched an add-on of the right rank learn a task that a smaller one could not, and decided between a prompt and fine-tuning with a rule and a break-even worked out in one unit. **Next:** lesson 3 has a model draft replies to guests, and puts a person between every draft and the guest.
+You counted what LoRA trains, watched an add-on of the right rank learn a task that a smaller one could not, and decided between a prompt and fine-tuning with a rule and a break-even worked out in one unit. **Next:** step 1.3 has a model draft replies to guests, and puts a person between every draft and the guest.

@@ -1,4 +1,4 @@
-"""Tests for the invented front desk: its guests, their messages and lesson 3's hand-written drafts."""
+"""Tests for the invented front desk: its guests, their messages and step 1.3's hand-written drafts."""
 
 import re
 

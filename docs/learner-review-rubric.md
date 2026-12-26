@@ -4,7 +4,7 @@ A course passes this review before it is listed. The reviewer is someone who has
 
 ## First check: the opening
 
-Read the course as a new learner would, before anyone checks the theory or the code. This is always the first review of a new course. After the first step, and before lesson 1, can you answer these four questions?
+Read the course as a new learner would, before anyone checks the theory or the code. This is always the first review of a new course. After the first step, and before step 1.1, can you answer these four questions?
 
 1. What is this course for, and what can I do at the end of it?
 2. What do the main terms mean, in plain English, and how do they differ from each other?

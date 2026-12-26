@@ -1,4 +1,4 @@
-"""Lesson 1: measure two prompts on a golden set of guest messages, and keep the one that earns its length.
+"""Step 1.1: measure two prompts on a golden set of guest messages, and keep the one that earns its length.
 
 Run it with `python main.py` to use the course's stand-in model: hand-written replies, the same every time, with no
 model needed. Run `python main.py --live` to ask a real model through Ollama, on your own computer, after

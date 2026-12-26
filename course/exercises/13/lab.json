@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Recap: what we learned",
-  "description": "What each lesson of Module 1 solved and what changes in production, with check questions and further reading. No hands-on.",
+  "description": "What each step of Module 1 solved and what changes in production, with check questions and further reading. No hands-on.",
   "runtime": "python",
   "entry": "notes.md",
   "isRecap": true,

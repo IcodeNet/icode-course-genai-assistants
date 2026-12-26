@@ -11,15 +11,15 @@ This course builds that, piece by piece, for an invented hotel. You measure prom
 **How it runs.** The examples follow an invented hotel, called Harbour View Hotel, its guests and their messages. Every guest, message and reply is made up, and none describes a real hotel or person. Each lesson runs on your own computer, offline and at no cost. Where a lesson uses a model, the tests and the plain run use hand-written stand-in replies, named as such, so they need no model and give the same numbers for everyone; `python main.py --live` asks a small free model on your own computer instead, if you have set one up.
 
 ```text
-Start here    needs, and the part of the course that answers each one
-Lessons 1-3   writing and tuning: measured prompts, prompt or fine-tune, drafts that a person approves
-Lessons 4-5   pictures and video, labelled as made by AI
-Lessons 6-8   assistants: a chatbot with memory and hand-over, a voice assistant, and how to evaluate one
+Module 0      start here: needs, and the part of the course that answers each one
+Module 1      writing and tuning: measured prompts, prompt or fine-tune, drafts that a person approves
+Module 2      pictures and video, labelled as made by AI
+Module 3      assistants: a chatbot with memory and hand-over, a voice assistant, and how to evaluate one
 ```
 
-Lessons 1 to 3 are written. Lessons 4 to 8 are planned.
+Modules 0 and 1 are written. Modules 2 and 3 are planned.
 
-**What you need to know first:** simple Python (functions, lists, dictionaries and loops). The course [Prompt engineering with local models](https://github.com/IcodeNet/icode-course-prompt-engineering) helps and is not required: lesson 1 recaps what this course needs from it.
+**What you need to know first:** simple Python (functions, lists, dictionaries and loops). The course [Prompt engineering with local models](https://github.com/IcodeNet/icode-course-prompt-engineering) helps and is not required: step 1.1 recaps what this course needs from it.
 
 **New to Icode Workshop?** Watch how it works before you go on: the [short video](https://cdn.jsdelivr.net/gh/IcodeNet/Icode-workshop@bd0797be1fec09676fd2e42664b6fc4026d1062d/docs/video/workshop-how-it-works-90s.mp4) (1 minute 24 seconds) or the [full tour](https://cdn.jsdelivr.net/gh/IcodeNet/Icode-workshop@bd0797be1fec09676fd2e42664b6fc4026d1062d/docs/video/workshop-how-it-works-3min.mp4) (3 minutes 20 seconds). Both show how to read a lesson, run the tests, reset your code and compare it with the solution. They are filmed in another iCode course, so the lessons look different and the buttons are the same. The voice is AI-generated, and [captions](https://github.com/IcodeNet/Icode-workshop/tree/main/docs/video) are available.
 
@@ -58,7 +58,7 @@ The course has three parts, and each answers a different kind of need:
 | **This course** | Text, pictures, video and assistants from generative models, with a person in charge |
 | [AI governance: fairness, explainability and compliance](https://github.com/IcodeNet/icode-course-ai-governance) | Testing models for unfair results, and keeping the records that the rules ask for |
 
-None of them is required first. The audit log of lesson 3 and the AI-made labels of lessons 4 and 5 are the kind of record that the governance course asks for.
+None of them is required first. The audit log of step 1.3 and the AI-made labels of the planned lessons on pictures and video are the kind of record that the governance course asks for.
 
 ## Check questions
 
@@ -71,8 +71,8 @@ options:
   - Assistants, because a guest wrote the message
 answer: Prompting and fine-tuning, because the need is for a model that does one task reliably
 explanation: >-
-  Sorting has one right answer per message, and the need is to get it right every time. Lesson 1 measures two
-  prompts on this task, and lesson 2 asks when fine-tuning would pay instead.
+  Sorting has one right answer per message, and the need is to get it right every time. Step 1.1 measures two
+  prompts on this task, and step 1.2 asks when fine-tuning would pay instead.
 ```
 
 ```question
@@ -85,7 +85,7 @@ options:
 answer: Because a draft can be wrong, unkind or carry another guest's details, and a person who decides, with a record, catches what checks miss and answers for what goes out
 explanation: >-
   Checks in code catch patterns, such as an email address that is not the guest's own. A person catches meaning,
-  such as a refund that only the manager may offer. Lesson 3 builds both, and the audit log that records each decision.
+  such as a refund that only the manager may offer. Step 1.3 builds both, and the audit log that records each decision.
 ```
 
 ```question
@@ -106,7 +106,7 @@ id: prompt-or-fine-tune
 prompt: In your own words, what is the difference between a prompt and fine-tuning?
 answer: A prompt asks an unchanged model to do the task, and costs its length on every request. Fine-tuning trains the model further on your own examples, so that it changes; it costs examples and training once, and can make the prompt shorter after that.
 explanation: >-
-  Both aim at the same thing, a model that does the task well. Lesson 2 works out when the one-off cost of
+  Both aim at the same thing, a model that does the task well. Step 1.2 works out when the one-off cost of
   fine-tuning beats the cost that a long prompt adds to every request.
 ```
 
@@ -127,8 +127,8 @@ cd .workshop/tracks/python/playgrounds/00
 python main.py
 ```
 
-On Windows, activate with `.venv\Scripts\activate`. Each part gets two needs. **Experiment:** add the need `"A short video tour of the rooms, with a spoken commentary"` to `NEEDS`, asking for `"new text, pictures or video"`, and run it again. It is content generation, and lesson 5 builds it.
+On Windows, activate with `.venv\Scripts\activate`. Each part gets two needs. **Experiment:** add the need `"A short video tour of the rooms, with a spoken commentary"` to `NEEDS`, asking for `"new text, pictures or video"`, and run it again. It is content generation, and the planned lesson on video builds it.
 
 ## Recap and next
 
-You know the goal of the course, the main terms and where it sits on the path, and you can tell which part of the course answers a need. **Next:** lesson 1 recaps prompting in short, then measures two prompts on a golden set of guest messages.
+You know the goal of the course, the main terms and where it sits on the path, and you can tell which part of the course answers a need. **Next:** the Module 0 recap, then step 1.1, which recaps prompting in short and measures two prompts on a golden set of guest messages.

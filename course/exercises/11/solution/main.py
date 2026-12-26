@@ -1,4 +1,4 @@
-"""Lesson 2: prompt or fine-tune? Count what LoRA trains, watch it learn on the CPU, and work out when it pays.
+"""Step 1.2: prompt or fine-tune? Count what LoRA trains, watch it learn on the CPU, and work out when it pays.
 
 Run it with `python main.py`. It needs no model and no download: the LoRA demonstration trains a small add-on to one
 invented layer of numbers, with numpy, in under a second. Every need and number in it is invented or measured here.
@@ -149,7 +149,7 @@ def average_words(texts: list[str]) -> float:
 
 
 def hotel_needs() -> list[dict]:
-    """Five invented needs of Harbour View Hotel. The sorting need's numbers are measured from lesson 1's prompts."""
+    """Five invented needs of Harbour View Hotel. The sorting need's numbers are measured from step 1.1's prompts."""
     messages = [message for message, _ in GOLDEN_SET]
     # Measured: the words that the few-shot prompt adds to every request, and the words in one labelled example.
     sorting_extra = average_words([few_shot_prompt(m) for m in messages]) - average_words(
@@ -233,7 +233,7 @@ def main() -> None:
     sorting = needs[0]
     even = break_even_requests(sorting["extra_prompt_words"], MIN_EXAMPLES, sorting["words_per_example"])
     print(
-        f"\nLesson 1's few-shot prompt adds {sorting['extra_prompt_words']:.0f} words to every request. "
+        f"\nStep 1.1's few-shot prompt adds {sorting['extra_prompt_words']:.0f} words to every request. "
         f"Fine-tuning on {MIN_EXAMPLES} examples of {sorting['words_per_example']:.0f} words would pay that back "
         f"after {even:,} requests."
     )

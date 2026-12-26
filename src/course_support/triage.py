@@ -1,4 +1,4 @@
-"""Harbour View Hotel's guest messages, sorted into four labels: the task that lesson 1 measures two prompts on.
+"""Harbour View Hotel's guest messages, sorted into four labels: the task that step 1.1 measures two prompts on.
 
 Every message is invented. Harbour View Hotel, its guests and their messages describe no real hotel or person.
 
@@ -52,5 +52,5 @@ def few_shot_prompt(message: str) -> str:
     return f"{INSTRUCTION}\n\n{shown}\n\nMessage: {message}\nLabel:"
 
 
-# The two prompts that lesson 1 compares, by name.
+# The two prompts that step 1.1 compares, by name.
 PROMPTS = {"zero-shot": zero_shot_prompt, "few-shot": few_shot_prompt}

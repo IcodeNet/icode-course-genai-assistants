@@ -30,7 +30,7 @@ class StandInModel:
         return self.replies[len(self.prompts) - 1]
 
 
-# Lesson 1: hand-written replies to each prompt, one per message of `course_support.triage.GOLDEN_SET`, in its order.
+# Step 1.1: hand-written replies to each prompt, one per message of `course_support.triage.GOLDEN_SET`, in its order.
 TRIAGE_REPLIES = {
     "zero-shot": [
         "Booking",  # right
@@ -62,7 +62,7 @@ TRIAGE_REPLIES = {
     ],
 }
 
-# Lesson 3: hand-written draft replies, one per message of `course_support.front_desk.MESSAGES`, in its order.
+# Step 1.3: hand-written draft replies, one per message of `course_support.front_desk.MESSAGES`, in its order.
 GUEST_REPLY_DRAFTS = [
     # M1, from Nadia: a good draft, which passes every check.
     "Dear Nadia, thank you for your message. We can offer you a late check-out until 1 pm on Sunday at no extra "

@@ -1,4 +1,4 @@
-"""Lesson 3: a model drafts replies to guests, checks run on every draft, and a person approves, edits or rejects.
+"""Step 1.3: a model drafts replies to guests, checks run on every draft, and a person approves, edits or rejects.
 
 Run it with `python main.py` to use the course's stand-in model (hand-written drafts) and a scripted reviewer (decisions
 written in advance, standing in for a person), with no model needed. Add `--ask` to make the decisions yourself, at

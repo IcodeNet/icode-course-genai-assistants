@@ -1,4 +1,4 @@
-"""Tests for the invented guest messages and the two prompts that lesson 1 measures."""
+"""Tests for the invented guest messages and the two prompts that step 1.1 measures."""
 
 from collections import Counter
 
