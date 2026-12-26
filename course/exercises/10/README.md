@@ -10,11 +10,11 @@ This course builds on [Prompt engineering with local models](https://github.com/
 
 **A recap of prompting.** A **prompt** is the text you send to a model. Five ideas from the prompt engineering course matter here:
 
-- **Zero-shot prompts:** an instruction and the input, with no examples. Say exactly what to do and in what form to answer. ([Zero-shot prompts](https://github.com/IcodeNet/icode-course-prompt-engineering/blob/main/course/exercises/11/README.md))
-- **Few-shot prompts:** the same instruction with a few worked examples first, which show the model the form of the answer. ([One-shot and few-shot prompts](https://github.com/IcodeNet/icode-course-prompt-engineering/blob/main/course/exercises/12/README.md))
-- **Temperature:** how freely the model picks its next word. At 0 it always takes the likeliest word, which suits a task with one right answer. ([How a model picks its next word](https://github.com/IcodeNet/icode-course-prompt-engineering/blob/main/course/exercises/10/README.md))
+- **Zero-shot prompts:** an instruction and the input, with no examples. Say exactly what to do and in what form to answer. ([Zero-shot prompts](https://github.com/IcodeNet/icode-course-prompt-engineering/blob/main/course/exercises/02/README.md))
+- **Few-shot prompts:** the same instruction with a few worked examples first, which show the model the form of the answer. ([One-shot and few-shot prompts](https://github.com/IcodeNet/icode-course-prompt-engineering/blob/main/course/exercises/03/README.md))
+- **Temperature:** how freely the model picks its next word. At 0 it always takes the likeliest word, which suits a task with one right answer. ([How a model picks its next word](https://github.com/IcodeNet/icode-course-prompt-engineering/blob/main/course/exercises/01/README.md))
 - **Roles:** a system message sets the model's job for the whole conversation, apart from the user's input. The planned lesson on a chatbot uses it. ([Roles, and generating code](https://github.com/IcodeNet/icode-course-prompt-engineering/blob/main/course/exercises/08/README.md))
-- **Measuring:** a prompt is judged by its score on a golden set, never by one good-looking reply. ([Measuring a prompt](https://github.com/IcodeNet/icode-course-prompt-engineering/blob/main/course/exercises/13/README.md))
+- **Measuring:** a prompt is judged by its score on a golden set, never by one good-looking reply. ([Measuring a prompt](https://github.com/IcodeNet/icode-course-prompt-engineering/blob/main/course/exercises/09/README.md))
 
 **The golden set.** A **golden set** is a list of cases whose right answers a person has checked and trusts. `course_support/triage.py` holds the hotel's: 12 invented guest messages, three for each label, each with the label a person gave it. It also holds the two prompts. The zero-shot prompt is the instruction and the message. The few-shot prompt adds four worked examples, one per label, before the message. Those examples are kept out of the golden set on purpose: a prompt that shows the model the very messages it is then scored on measures nothing.
 
