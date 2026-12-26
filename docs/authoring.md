@@ -14,6 +14,11 @@ The rule for folder IDs: a block per module, ascending, recap last; never reuse 
 2. Add the module to `modules` in `course/course.json`. Its title starts with its number: `"Module 2 · Evaluation"`.
 3. Add its steps, ending with one recap.
 
-## IDs this course has used
+## Reserved IDs
 
-`00`, `01`, `02`, `03`, `04`, `09`, `10`, `11`, `12` and `13`. Module 0 uses `00` and `04`; Module 1 uses `10`–`13`. The others are retired: never give them to a new step. Module 2 starts at `20` and Module 3 at `30`.
+Every ID below is reserved: never give one to a new step.
+
+- **In use:** `00` and `04` (Module 0); `10`, `11`, `12` and `13` (Module 1).
+- **Retired:** `01`, `02`, `03` and `09`.
+
+Module 2 starts at `20` and Module 3 at `30`.
